@@ -45,6 +45,7 @@ form{border:1px solid #e8e0d2;box-shadow:0 20px 70px #17251b14;border-radius:3px
 .faq-list{max-width:850px;margin:auto;border-top:1px solid var(--line)}.faq-list details{border-bottom:1px solid var(--line);padding:19px 0}.faq-list summary{cursor:pointer;font:20px Georgia,serif;list-style:none}.faq-list summary:after{content:"+";float:right;color:var(--gold)}.faq-list details[open] summary:after{content:"−"}.faq-list p{font-size:14px;color:var(--muted);max-width:760px}
 @media(max-width:760px){.hero{min-height:unset;background-position:58% center}.hero-content{padding-top:115px;padding-bottom:42px}.hero-layout{grid-template-columns:1fr;gap:26px}.hero-copy{max-width:100%}.hero-lead-card{max-width:100%;justify-self:stretch;padding:23px 20px}.hero h1{font-size:clamp(42px,12vw,62px)}.gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:210px 170px 170px}.gallery-item:first-child{grid-row:auto;grid-column:span 2}.proof-grid{grid-template-columns:1fr}.visual{min-height:330px}.mapplaceholder{min-height:260px}section{padding:68px 0}}
 
+.form-step{padding:0}
 </style>
 
 <!-- META Pixel installed: 1848483596469790 -->
@@ -91,11 +92,11 @@ src="https://www.facebook.com/tr?id=1848483596469790&ev=PageView&noscript=1"
   <form id="heroLeadForm" class="hero-mini-form">
     <label for="heroResidency">Buyer profile</label>
     <select id="heroResidency" required>
-      <option value="NRI" selected>NRI</option><option value="India Resident">India Resident</option><option value="OCI / Overseas Indian">OCI / Overseas Indian</option><option value="International buyer">International buyer</option>
+      <option value="" selected disabled>Select profile</option><option value="NRI">NRI</option><option value="India Resident">India Resident</option><option value="OCI / Overseas Indian">OCI / Overseas Indian</option><option value="International buyer">International buyer</option>
     </select>
     <label for="heroBudget">Indicative budget</label>
     <select id="heroBudget" required>
-      <option>₹2.3–3 Crore</option><option selected>₹3–5 Crore</option><option>₹5–7 Crore</option><option>₹7 Crore+</option><option>Discuss privately</option>
+      <option value="" selected disabled>Select budget</option><option>₹2.3–3 Crore</option><option>₹3–5 Crore</option><option>₹5–7 Crore</option><option>₹7 Crore+</option><option>Discuss privately</option>
     </select>
     <label for="heroConfiguration">Preferred residence</label>
     <select id="heroConfiguration" required>
@@ -162,9 +163,9 @@ src="https://www.facebook.com/tr?id=1848483596469790&ev=PageView&noscript=1"
 <section class="form-step active" id="qualificationStep" aria-label="Buyer qualification">
 <div class="step-intro"><div class="kicker">A private buying brief</div><h3>First, tell us what you are looking for.</h3><p>We’ll tailor the conversation to your requirements.</p></div>
 <div class="fields">
-<div class="field full"><label for="residency">Where are you currently based? *</label><select id="residency" name="residency" required><option>India Resident</option><option selected>NRI</option><option>OCI / Overseas Indian</option><option>International buyer</option></select></div>
-<div class="field full"><label for="budget">Indicative purchase budget *</label><select id="budget" name="budget" required><option>₹2.3–3 Crore</option><option selected>₹3–5 Crore</option><option>₹5–7 Crore</option><option>₹7 Crore+</option><option>Discuss privately</option></select></div>
-<div class="field full"><label for="intent">What is your buying objective? *</label><select id="intent" name="intent" required><option selected>End use</option><option>Second home</option><option>Long-term investment</option><option>For family in India</option><option>Exploring options</option></select></div>
+<div class="field full"><label for="residency">Where are you currently based? *</label><select id="residency" name="residency" required><option value="" selected disabled>Select profile</option><option>India Resident</option><option>NRI</option><option>OCI / Overseas Indian</option><option>International buyer</option></select></div>
+<div class="field full"><label for="budget">Indicative purchase budget *</label><select id="budget" name="budget" required><option>₹2.3–3 Crore</option><option value="" selected disabled>Select budget</option><option>₹3–5 Crore</option><option>₹5–7 Crore</option><option>₹7 Crore+</option><option>Discuss privately</option></select></div>
+<div class="field full"><label for="intent">What is your buying objective? *</label><select id="intent" name="intent" required><option value="" selected disabled>Select objective</option><option>Not specified yet</option><option>End use</option><option>Second home</option><option>Long-term investment</option><option>For family in India</option><option>Exploring options</option></select></div>
 </div>
 <button class="button" id="continueLead" type="button" style="width:100%;margin-top:22px">Continue to private consultation →</button>
 </section>
@@ -220,6 +221,7 @@ document.getElementById('heroLeadForm').addEventListener('submit', function (e) 
   document.getElementById('residency').value = document.getElementById('heroResidency').value;
   document.getElementById('budget').value = document.getElementById('heroBudget').value;
   document.getElementById('configuration').value = document.getElementById('heroConfiguration').value;
+  document.getElementById('intent').value = 'Not specified yet';
   showLeadStep(2);
   document.getElementById('enquire').scrollIntoView({behavior:'smooth', block:'start'});
   setTimeout(function(){ document.getElementById('name').focus({preventScroll:true}); }, 450);
@@ -239,7 +241,7 @@ leadForm.addEventListener('submit', async function(e){
  const status = formStatus;
  const submit = document.getElementById('submitLead');
  const phone = document.getElementById('phone').value.trim();
- if(!/^\\+?[0-9\\s()-]{8,18}$/.test(phone)){
+ if(!/^\+?[0-9\s()-]{8,18}$/.test(phone)){
    status.textContent='Please enter a valid mobile number with country code.'; return;
  }
  if(LEAD_WEBHOOK_URL.indexOf('https://') !== 0 || LEAD_WEBHOOK_URL.indexOf('PASTE_') === 0 || WHATSAPP_BUSINESS_NUMBER.indexOf('PASTE_') === 0){
@@ -252,6 +254,17 @@ leadForm.addEventListener('submit', async function(e){
  data.source = 'Website Landing Page';
  data.page_url = window.location.href;
  data.created_at = new Date().toISOString();
+ const queryParams = new URLSearchParams(window.location.search);
+ data.utm_source = queryParams.get('utm_source') || '';
+ data.utm_medium = queryParams.get('utm_medium') || '';
+ data.utm_campaign = queryParams.get('utm_campaign') || '';
+ data.utm_content = queryParams.get('utm_content') || '';
+ data.utm_term = queryParams.get('utm_term') || '';
+ data.fbclid = queryParams.get('fbclid') || '';
+ data.gclid = queryParams.get('gclid') || '';
+ data.landing_page = window.location.href;
+ data.referrer = document.referrer || '';
+ data.form_variant = 'hero_compact_v1';
  const eventId = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + '-' + Math.random().toString(16).slice(2);
  data.event_id = eventId;
  submit.disabled = true;
