@@ -1,3 +1,8 @@
+document.getElementById('heroLeadForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+  document.getElementById('enquire').scrollIntoView({behavior:'smooth', block:'start'});
+  setTimeout(function(){ document.getElementById('name').focus({preventScroll:true}); }, 450);
+});
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -87,16 +92,25 @@ src="https://www.facebook.com/tr?id=1848483596469790&ev=PageView&noscript=1"
 </div>
 <div class="hero-lead-card">
   <div class="hero-form-kicker">PRIVATE CLIENT DESK</div>
-  <h2>Interested in this address?</h2>
-  <p>Share just your name and number. Our team will get in touch.</p>
-  <a class="button" href="#enquire">Request a Call Back →</a>
+  <h2>Request a private briefing</h2>
+  <p>Share your preferences to receive a tailored consultation.</p>
+  <form id="heroLeadForm" class="hero-mini-form">
+    <label for="heroResidency">Buyer profile</label>
+    <select id="heroResidency" required>
+      <option value="" selected disabled>Select profile</option><option value="NRI">NRI</option><option value="India Resident">India Resident</option><option value="OCI / Overseas Indian">OCI / Overseas Indian</option><option value="International buyer">International buyer</option>
+    </select>
+    <label for="heroBudget">Indicative budget</label>
+    <select id="heroBudget" required>
+      <option value="" selected disabled>Select budget</option><option>₹2.3–3 Crore</option><option>₹3–5 Crore</option><option>₹5–7 Crore</option><option>₹7 Crore+</option><option>Discuss privately</option>
+    </select>
+    <label for="heroConfiguration">Preferred residence</label>
+    <select id="heroConfiguration" required>
+      <option value="">Select configuration</option><option>2 BHK</option><option>2 BHK + Study</option><option>3 BHK</option><option>3 BHK larger format</option><option>4 BHK + Utility</option><option>Open to options</option>
+    </select>
+    <button class="button" type="submit">Continue to private consultation →</button>
+    <small>Your details are requested only to coordinate this property enquiry.</small>
+  </form>
 </div>
-</div></section>
-<div class="stats"><div class="wrap statgrid">
-<div class="stat"><strong>~15 Acres*</strong><span>Approximate land area in supplied creative</span></div>
-<div class="stat"><strong>12 Towers · G+22*</strong><span>Indicative development scale</span></div>
-<div class="stat"><strong>1,038 Homes*</strong><span>Indicative residence count</span></div>
-</div></div>
 <section><div class="wrap introgrid">
 <div class="visual"><div class="visual-label">Illustrative architectural visual · not project render</div></div>
 <div class="intro"><div class="kicker">Designed around distinction</div><h2>Room to live well. Space to live differently.</h2>
