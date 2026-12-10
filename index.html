@@ -159,6 +159,7 @@ src="https://www.facebook.com/tr?id=1848483596469790&ev=PageView&noscript=1"
 <section class="formsection" id="enquire"><div class="wrap formgrid">
 <div class="formcopy"><div class="kicker">Private client desk</div><h2>A private consultation, shaped around you.</h2><p>Tell us a little about your requirements. Our team can coordinate a private conversation and share verified information that is available and authorised for release.</p><p><b>For India-based buyers and overseas Indians.</b></p><p>Prefer a scheduled call across time zones? Tell us your country and preferred contact window.</p></div>
 <form id="leadForm">
+<input type="text" name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px" value="">
 <div class="form-progress"><span class="step-pill active" id="stepPill1">01 · Your buying brief</span><span class="step-pill" id="stepPill2">02 · Contact details</span></div>
 <section class="form-step active" id="qualificationStep" aria-label="Buyer qualification">
 <div class="step-intro"><div class="kicker">A private buying brief</div><h3>First, tell us what you are looking for.</h3><p>We’ll tailor the conversation to your requirements.</p></div>
@@ -208,6 +209,7 @@ const leadForm = document.getElementById('leadForm');
 const qualificationStep = document.getElementById('qualificationStep');
 const contactStep = document.getElementById('contactStep');
 const formStatus = document.getElementById('formStatus');
+const pageSubmissionId = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + '-' + Math.random().toString(16).slice(2);
 function showLeadStep(step) {
   const first = step === 1;
   qualificationStep.hidden = !first;
@@ -267,6 +269,10 @@ leadForm.addEventListener('submit', async function(e){
  data.form_variant = 'hero_compact_v1';
  const eventId = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + '-' + Math.random().toString(16).slice(2);
  data.event_id = eventId;
+ data.submission_id = pageSubmissionId;
+ data.event_name = 'Lead';
+ data.event_source_url = window.location.href;
+ data.action_source = 'website';
  submit.disabled = true;
  submit.textContent = 'Submitting…';
  status.textContent = 'Submitting your enquiry securely…';
