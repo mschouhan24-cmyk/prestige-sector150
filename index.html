@@ -1,8 +1,3 @@
-document.getElementById('heroLeadForm').addEventListener('submit', function (e) {
-  e.preventDefault();
-  document.getElementById('enquire').scrollIntoView({behavior:'smooth', block:'start'});
-  setTimeout(function(){ document.getElementById('name').focus({preventScroll:true}); }, 450);
-});
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -188,6 +183,11 @@ src="https://www.facebook.com/tr?id=1848483596469790&ev=PageView&noscript=1"
 const LEAD_WEBHOOK_URL = 'https://mschouhan.app.n8n.cloud/webhook/624032cf-d371-41d1-b832-d1c62802068d';
 const WHATSAPP_BUSINESS_NUMBER = '917976098072';
 
+document.getElementById('heroLeadForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+  document.getElementById('enquire').scrollIntoView({behavior:'smooth', block:'start'});
+  setTimeout(function(){ document.getElementById('name').focus({preventScroll:true}); }, 450);
+});
 const leadForm = document.getElementById('leadForm');
 const formStatus = document.getElementById('formStatus');
 const pageSubmissionId = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + '-' + Math.random().toString(16).slice(2);
