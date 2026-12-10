@@ -243,8 +243,9 @@ leadForm.addEventListener('submit', async function(e){
  const status = formStatus;
  const submit = document.getElementById('submitLead');
  const phone = document.getElementById('phone').value.trim();
- if(!/^\+?[0-9\s()-]{8,18}$/.test(phone)){
-   status.textContent='Please enter a valid mobile number with country code.'; return;
+ const phoneDigits = phone.replace(/\D/g, '');
+ if(!/^\+?[0-9 ()-]+$/.test(phone) || phoneDigits.length < 10 || phoneDigits.length > 15){
+   status.textContent='Please enter a valid mobile number with country code (10–15 digits).'; return;
  }
  if(LEAD_WEBHOOK_URL.indexOf('https://') !== 0 || LEAD_WEBHOOK_URL.indexOf('PASTE_') === 0 || WHATSAPP_BUSINESS_NUMBER.indexOf('PASTE_') === 0){
    status.textContent='Integration setup pending: add your production n8n webhook URL before going live.';
