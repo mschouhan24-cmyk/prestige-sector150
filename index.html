@@ -31,7 +31,7 @@ footer{background:#111c18;color:#d5ddd6;padding:35px 0;font-size:11px}.footrow{d
 :root{--ink:#17231e;--muted:#66736c;--gold:#c5a46b;--cream:#f5f2eb;--forest:#142720;--line:#e4ddcf}
 header{background:linear-gradient(180deg,rgba(9,20,16,.72),transparent);border:0}
 .hero{min-height:780px;background-image:linear-gradient(90deg,rgba(8,20,16,.84),rgba(8,20,16,.56) 48%,rgba(8,20,16,.12)),url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2200&q=88");background-size:cover;background-position:center 52%}
-.hero:before,.tower-art{display:none}.hero-content{max-width:720px;padding-top:170px}.hero h1{font-size:clamp(48px,6.6vw,84px);letter-spacing:-1.5px}.hero p{font-size:18px;line-height:1.75;max-width:590px}
+.hero:before,.tower-art{display:none}.hero-content{max-width:none;padding-top:150px}.hero-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr);gap:48px;align-items:center}.hero-copy{max-width:720px}.hero-lead-card{background:#fbfaf6;color:#17231e;padding:28px 26px;border:1px solid #e1d1b0;box-shadow:0 24px 70px #07120d55;border-radius:3px;max-width:420px;width:100%;justify-self:end}.hero-form-kicker{font-size:10px;letter-spacing:2px;color:#987849;font-weight:700}.hero-lead-card h2{font:30px/1.12 Georgia,serif;font-weight:400;margin:9px 0}.hero-lead-card>p{font-size:13px;color:#66736c;margin:0 0 18px}.hero-mini-form{padding:0;background:transparent;border:0;box-shadow:none;display:grid;gap:7px}.hero-mini-form label{font-size:10px;letter-spacing:1px}.hero-mini-form select{min-height:44px;padding:11px}.hero-mini-form .button{width:100%;margin-top:8px;font-size:11px;padding:14px 12px}.hero-mini-form small{font-size:10px;color:#758078;line-height:1.4;margin-top:4px}.hero h1{font-size:clamp(48px,6.6vw,84px);letter-spacing:-1.5px}.hero p{font-size:18px;line-height:1.75;max-width:590px}
 .chip{backdrop-filter:blur(8px);background:#10231b70;border-color:#e3d0aa88}
 .button{border-radius:2px;min-height:50px;transition:.2s}.button:hover{background:#ddc18d;transform:translateY(-1px)}
 .stats{padding:35px 0}.stat strong{font-size:34px}section{padding:96px 0}.section-head h2{letter-spacing:-.6px}
@@ -43,7 +43,7 @@ form{border:1px solid #e8e0d2;box-shadow:0 20px 70px #17251b14;border-radius:3px
 .gallery-section{background:#fff}.gallery-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:220px 220px;gap:14px}.gallery-item{position:relative;overflow:hidden;background:#d9ded7}.gallery-item:first-child{grid-row:span 2}.gallery-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s}.gallery-item:hover img{transform:scale(1.04)}.gallery-caption{position:absolute;left:0;right:0;bottom:0;padding:34px 18px 16px;color:white;background:linear-gradient(transparent,#0d1b16d9);font:20px Georgia,serif}.gallery-caption small{display:block;font:10px Arial,sans-serif;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:5px;color:#e7d5b1}
 .proof-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.proof-card{padding:24px;border:1px solid var(--line);background:#fff}.proof-card h3{font:22px Georgia,serif;font-weight:400;margin:0 0 8px}.proof-card p{font-size:13px;color:var(--muted);margin:0}
 .faq-list{max-width:850px;margin:auto;border-top:1px solid var(--line)}.faq-list details{border-bottom:1px solid var(--line);padding:19px 0}.faq-list summary{cursor:pointer;font:20px Georgia,serif;list-style:none}.faq-list summary:after{content:"+";float:right;color:var(--gold)}.faq-list details[open] summary:after{content:"−"}.faq-list p{font-size:14px;color:var(--muted);max-width:760px}
-@media(max-width:760px){.hero{min-height:760px;background-position:58% center}.hero-content{padding-top:145px}.gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:210px 170px 170px}.gallery-item:first-child{grid-row:auto;grid-column:span 2}.proof-grid{grid-template-columns:1fr}.visual{min-height:330px}.mapplaceholder{min-height:260px}section{padding:68px 0}}
+@media(max-width:760px){.hero{min-height:unset;background-position:58% center}.hero-content{padding-top:115px;padding-bottom:42px}.hero-layout{grid-template-columns:1fr;gap:26px}.hero-copy{max-width:100%}.hero-lead-card{max-width:100%;justify-self:stretch;padding:23px 20px}.hero h1{font-size:clamp(42px,12vw,62px)}.gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:210px 170px 170px}.gallery-item:first-child{grid-row:auto;grid-column:span 2}.proof-grid{grid-template-columns:1fr}.visual{min-height:330px}.mapplaceholder{min-height:260px}section{padding:68px 0}}
 
 </style>
 
@@ -76,12 +76,35 @@ src="https://www.facebook.com/tr?id=1848483596469790&ev=PageView&noscript=1"
 <path d="M0 700Q120 640 250 690T600 675V700Z" fill="#203c2e" opacity=".9"/>
 </svg>
 <div class="wrap hero-content">
+<div class="hero-layout"><div class="hero-copy">
 <div class="eyebrow">Private preview · Sector 150, Noida</div>
 <h1>An address beyond<br><em>the ordinary.</em></h1>
 <p>For those who value considered space, privacy and a more elevated everyday. Discover the preliminary residence brief for a proposed luxury address in Sector 150, Noida. Request a considered, one-to-one conversation before taking your next step.</p>
 <div class="chips"><span class="chip">Approx. 15-acre* setting</span><span class="chip">Indicative 2, 3 &amp; 4 BHK formats*</span><span class="chip">Priority HNI &amp; NRI enquiries</span></div>
 <a class="button" href="#enquire">Request a Private Briefing&nbsp; →</a>
 <p class="note">Preliminary campaign information only. Not an official offer, allotment or confirmation of project approvals.</p>
+</div>
+<div class="hero-lead-card">
+  <div class="hero-form-kicker">PRIVATE CLIENT DESK</div>
+  <h2>Request a private briefing</h2>
+  <p>Share your preferences to receive a tailored consultation.</p>
+  <form id="heroLeadForm" class="hero-mini-form">
+    <label for="heroResidency">Buyer profile</label>
+    <select id="heroResidency" required>
+      <option value="NRI" selected>NRI</option><option value="India Resident">India Resident</option><option value="OCI / Overseas Indian">OCI / Overseas Indian</option><option value="International buyer">International buyer</option>
+    </select>
+    <label for="heroBudget">Indicative budget</label>
+    <select id="heroBudget" required>
+      <option>₹2.3–3 Crore</option><option selected>₹3–5 Crore</option><option>₹5–7 Crore</option><option>₹7 Crore+</option><option>Discuss privately</option>
+    </select>
+    <label for="heroConfiguration">Preferred residence</label>
+    <select id="heroConfiguration" required>
+      <option value="">Select configuration</option><option>2 BHK</option><option>2 BHK + Study</option><option>3 BHK</option><option>3 BHK larger format</option><option>4 BHK + Utility</option><option>Open to options</option>
+    </select>
+    <button class="button" type="submit">Continue to private consultation →</button>
+    <small>Your details are requested only to coordinate this property enquiry.</small>
+  </form>
+</div></div>
 </div></section>
 <div class="stats"><div class="wrap statgrid">
 <div class="stat"><strong>~15 Acres*</strong><span>Approximate land area in supplied creative</span></div>
@@ -192,6 +215,15 @@ function showLeadStep(step) {
   document.getElementById('stepPill2').classList.toggle('active', !first);
   formStatus.textContent = '';
 }
+document.getElementById('heroLeadForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+  document.getElementById('residency').value = document.getElementById('heroResidency').value;
+  document.getElementById('budget').value = document.getElementById('heroBudget').value;
+  document.getElementById('configuration').value = document.getElementById('heroConfiguration').value;
+  showLeadStep(2);
+  document.getElementById('enquire').scrollIntoView({behavior:'smooth', block:'start'});
+  setTimeout(function(){ document.getElementById('name').focus({preventScroll:true}); }, 450);
+});
 document.getElementById('continueLead').addEventListener('click', function () {
   const required = ['residency','budget','intent'];
   for (const id of required) {
