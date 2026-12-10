@@ -145,11 +145,12 @@ src="https://www.facebook.com/tr?id=1848483596469790&ev=PageView&noscript=1"
 <div class="formcopy"><div class="kicker">Private client desk</div><h2>A private consultation, shaped around you.</h2><p>Tell us a little about your requirements. Our team can coordinate a private conversation and share verified information that is available and authorised for release.</p><p><b>For India-based buyers and overseas Indians.</b></p><p>Prefer a scheduled call across time zones? Tell us your country and preferred contact window.</p></div>
 <form id="leadForm">
 <input type="text" name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px" value="">
-<div class="step-intro"><div class="kicker">Private client desk</div><h3>Request a call back</h3><p>Just 3 details. Our team will contact you with the information you need.</p></div>
+<div class="step-intro"><div class="kicker">Private client desk</div><h3>Request a call back</h3><p>Share your contact details and our team will get in touch.</p></div>
 <div class="fields">
-<div class="field full"><label for="name">Your name *</label><input id="name" name="name" autocomplete="name" placeholder="Enter your name" required></div>
-<div class="field full"><label for="phone">Mobile / WhatsApp number *</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+91 98765 43210" required></div>
-<div class="field full"><label for="budget">Your budget</label><select id="budget" name="budget"><option value="">Select budget (optional)</option><option>₹2.3–3 Crore</option><option>₹3–5 Crore</option><option>₹5–7 Crore</option><option>₹7 Crore+</option><option>Discuss privately</option></select></div>
+<div class="field full"><label for="name">Your name *</label><input id="name" name="name" autocomplete="name" placeholder="Enter your full name" required></div>
+<div class="field full"><label for="email">Email address *</label><input id="email" name="email" type="email" autocomplete="email" placeholder="name@example.com" required></div>
+<div class="field full"><label for="phone">Phone number *</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+91 98765 43210" required></div>
+<div class="field full"><label for="whatsapp">WhatsApp number *</label><input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" placeholder="+91 98765 43210" required></div>
 </div>
 <p class="consent"><label style="display:flex;gap:9px;align-items:flex-start;text-transform:none;letter-spacing:0"><input type="checkbox" id="consent" name="consent" value="yes" required style="width:auto;margin-top:2px"> I agree to be contacted about this enquiry.</label></p>
 <button class="button" type="submit" id="submitLead" style="width:100%">Request a Call Back →</button>
@@ -182,9 +183,10 @@ leadForm.addEventListener('submit', async function(e){
  const status = formStatus;
  const submit = document.getElementById('submitLead');
  const phone = document.getElementById('phone').value.trim();
- const phoneDigits = phone.replace(/\D/g, '');
- if(!/^\+?[0-9 ()-]+$/.test(phone) || phoneDigits.length < 10 || phoneDigits.length > 15){
-   status.textContent='Please enter a valid mobile number with country code (10–15 digits).'; return;
+ const whatsapp = document.getElementById('whatsapp').value.trim();
+ const validInternationalNumber = value => /^\+?[0-9 ()-]+$/.test(value) && value.replace(/\D/g, '').length >= 10 && value.replace(/\D/g, '').length <= 15;
+ if(!validInternationalNumber(phone) || !validInternationalNumber(whatsapp)){
+   status.textContent='Please enter valid phone and WhatsApp numbers with country code (10–15 digits each).'; return;
  }
  if(LEAD_WEBHOOK_URL.indexOf('https://') !== 0 || LEAD_WEBHOOK_URL.indexOf('PASTE_') === 0 || WHATSAPP_BUSINESS_NUMBER.indexOf('PASTE_') === 0){
    status.textContent='Integration setup pending: add your production n8n webhook URL before going live.';
@@ -206,7 +208,7 @@ leadForm.addEventListener('submit', async function(e){
  data.gclid = queryParams.get('gclid') || '';
  data.landing_page = window.location.href;
  data.referrer = document.referrer || '';
- data.form_variant = 'simple_callback_v1';
+ data.form_variant = 'simple_callback_v2';
  const eventId = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + '-' + Math.random().toString(16).slice(2);
  data.event_id = eventId;
  data.submission_id = pageSubmissionId;
@@ -232,7 +234,7 @@ leadForm.addEventListener('submit', async function(e){
    }, {eventID:eventId});
    status.textContent = 'Thank you! Your enquiry has been received. Opening WhatsApp…';
    const message = 'Hello, I have requested a private briefing for Prestige Sector 150. Name: ' +
-     data.name + ', Phone: ' + data.phone + ', Budget: ' + (data.budget || 'Not specified') + '. Please contact me for a private project briefing.';
+     data.name + ', Phone: ' + data.phone + ', WhatsApp: ' + data.whatsapp + ', Email: ' + data.email + '. Please contact me for a private project briefing.';
    window.location.href = 'https://wa.me/' + WHATSAPP_BUSINESS_NUMBER + '?text=' + encodeURIComponent(message);
    form.reset();
    showLeadStep(1);
