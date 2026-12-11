@@ -193,6 +193,9 @@ const WHATSAPP_BUSINESS_NUMBER = '917976098072';
 
 document.getElementById('heroLeadForm').addEventListener('submit', function (e) {
   e.preventDefault();
+  // Carry the hero qualification selections into the full enquiry form.
+  document.getElementById('budget').value = document.getElementById('heroBudget').value;
+  document.getElementById('purchase_timeline').value = document.getElementById('heroTimeline').value;
   document.getElementById('enquire').scrollIntoView({behavior:'smooth', block:'start'});
   setTimeout(function(){ document.getElementById('name').focus({preventScroll:true}); }, 450);
 });
